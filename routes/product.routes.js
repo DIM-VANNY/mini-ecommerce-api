@@ -3,7 +3,6 @@ const router = express.Router();
 const pool = require("../config/database");
 const authenticate = require("../middleware/auth.middleware");
 
-// POST - Create product
 router.post("/products", authenticate, async (req, res) => {
   try {
     // Only admin can create products
@@ -73,7 +72,6 @@ router.post("/products", authenticate, async (req, res) => {
   }
 });
 
-
 router.get("/products", authenticate, async (req, res) => {
   try {
     const { search, category_id } = req.query;
@@ -126,7 +124,6 @@ router.get("/products", authenticate, async (req, res) => {
   }
 });
 
-
 router.get("/products/:id", authenticate, async (req, res) => {
   try {
     const { id } = req.params;
@@ -167,7 +164,6 @@ router.get("/products/:id", authenticate, async (req, res) => {
     });
   }
 });
-
 
 router.put("/products/:id", authenticate, async (req, res) => {
   try {
@@ -243,7 +239,6 @@ router.put("/products/:id", authenticate, async (req, res) => {
     });
   }
 });
-
 
 router.delete("/products/:id", authenticate, async (req, res) => {
   try {
