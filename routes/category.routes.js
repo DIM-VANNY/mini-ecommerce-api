@@ -3,6 +3,7 @@ const router = express.Router();
 const pool = require("../config/database");
 const authenticate = require("../middleware/auth.middleware");
 
+// Create
 router.post("/categories", authenticate, async (req, res) => {
   try {
     // Only admin can create categories
@@ -50,6 +51,7 @@ router.post("/categories", authenticate, async (req, res) => {
   }
 });
 
+// Get
 router.get("/categories", authenticate, async (req, res) => {
   try {
     const [rows] = await pool.query(
@@ -69,6 +71,7 @@ router.get("/categories", authenticate, async (req, res) => {
   }
 });
 
+// Get by Id
 router.get("/categories/:id", authenticate, async (req, res) => {
   try {
     const { id } = req.params;
@@ -96,6 +99,7 @@ router.get("/categories/:id", authenticate, async (req, res) => {
   }
 });
 
+// Update
 router.put("/categories/:id", authenticate, async (req, res) => {
   try {
     // Only admin can update categories
@@ -150,6 +154,7 @@ router.put("/categories/:id", authenticate, async (req, res) => {
   }
 });
 
+// Delete
 router.delete("/categories/:id", authenticate, async (req, res) => {
   try {
     // Only admin can delete categories

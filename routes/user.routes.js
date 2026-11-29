@@ -4,6 +4,7 @@ const router = express.Router();
 const pool = require("../config/database");
 const authenticate = require("../middleware/auth.middleware");
 
+// get all users
 router.get("/users", authenticate, async (req, res) => {
   try {
     // Only admin can get all users
@@ -30,6 +31,7 @@ router.get("/users", authenticate, async (req, res) => {
   }
 });
 
+// get user by id
 router.get("/users/:id", authenticate, async (req, res) => {
   try {
     // Check admin permission
@@ -66,6 +68,7 @@ router.get("/users/:id", authenticate, async (req, res) => {
   }
 });
 
+// update user
 router.put("/users/:id", authenticate, async (req, res) => {
   try {
     // Only admin can update users
@@ -129,6 +132,7 @@ router.put("/users/:id", authenticate, async (req, res) => {
   }
 });
 
+// delete user
 router.delete("/users/:id", authenticate, async (req, res) => {
   try {
     // Only admin can delete users
@@ -167,6 +171,7 @@ router.delete("/users/:id", authenticate, async (req, res) => {
   }
 });
 
+// get profile
 router.get("/profile", authenticate, async (req, res) => {
   try {
     const userId = req.user.id;
