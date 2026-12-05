@@ -1,5 +1,4 @@
 const express = require("express");
-// const product = require("./product");
 const path = require("path");
 const mysql = require("mysql2/promise");
 const authRoutes = require("./routes/auth.routes");
